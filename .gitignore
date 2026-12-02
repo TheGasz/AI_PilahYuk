@@ -6,3 +6,4 @@ Dataset/
 # Python cache
 __pycache__/
 *.pyc
+AnotationLabel/
