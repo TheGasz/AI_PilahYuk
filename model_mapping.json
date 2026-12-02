@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "backbone": {
     "model_checkpoint": "google/siglip-so400m-patch14-384",
     "embedding_dim": 1152,
@@ -26,89 +26,111 @@
     "drive_checkpoints": [
       "/content/drive/MyDrive/Senpro/head_runs/mlp_head_v3clean_ce_ls_mixup/best_head_mlp_head_v3clean_ce_ls_mixup__mlp2.pt",
       "/content/drive/MyDrive/Senpro/head_runs/mlp_head_v3clean_ce_ls_mixup/best_head_mlp_head_v3clean_ce_ls_mixup__mlp2_s43.pt",
-      "/content/drive/MyDrive/Senpro/head_runs/mlp_head_v3clean_ce_ls_mixup/best_head_mlp_head_v3clean_ce_ls_mixup__mlp2_s44.pt",
+      "/content/drive/MyDrive/Senpro/head_runs/mlp_head_mlp_head_v3clean_ce_ls_mixup/best_head_mlp_head_v3clean_ce_ls_mixup__mlp2_s44.pt",
       "/content/drive/MyDrive/Senpro/head_runs/mlp_head_v3clean_ce_ls_mixup/best_head_mlp_head_v3clean_ce_ls_mixup__mlp2_s45.pt",
       "/content/drive/MyDrive/Senpro/head_runs/mlp_head_v3clean_ce_ls_mixup/best_head_mlp_head_v3clean_ce_ls_mixup__mlp2_s46.pt"
     ]
   },
   "hierarchical_subhead": {
-    "description": "Sub-Head hierarkis terbaru dan terbaik (r2_macrof1: 5-seed ensemble mlp2 + VAL prior scaling)",
-    "model_name": "hier_e2e_tuned::ens_mlp2",
-    "run_name": "sublabel_head_v2_v3clean_r2_macrof1",
-    "taxonomy_version": "v2",
+    "description": "Sub-Head hierarkis v3b (12 Sub-Label + Safe Zone Hybrid: 5-seed ensemble resmlp + VAL prior scaling + guarded abstention)",
+    "model_name": "hier_e2e_safe::ens_resmlp",
+    "head_type": "resmlp",
+    "run_name": "sublabel_head_v3b_v3clean_r1_12cls",
+    "taxonomy_version": "v3b",
     "data_version": "v3clean",
     "metrics": {
-      "val_macro_f1_e2e": 0.9652,
-      "val_minR_B3sub": 0.984,
-      "test_accuracy_e2e": 0.96,
-      "test_macro_f1_e2e": 0.964,
-      "test_correct": "1897/1976"
+      "test_accuracy_e2e": 0.9423,
+      "test_macro_f1_e2e": 0.9211,
+      "test_weighted_f1_e2e": 0.9467,
+      "test_minR_B3sub": 0.8333,
+      "test_recall_kat_B3": 0.995,
+      "test_prec_kat_B3": 0.9926,
+      "test_correct": "2679/2843",
+      "n_sublabel_dinilai": 10
     },
-    "drive_dir": "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1",
-    "prior_scales_drive_path": "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/sub_prior_scales_sublabel_head_v2_v3clean_r2_macrof1.json",
-    "comparison_csv_drive_path": "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/perbandingan_subhead_sublabel_head_v2_v3clean_r2_macrof1.csv",
+    "val_top_model_note": "Pada S6c VAL, pemenang tertinggi adalah hier_e2e_tuned::ens_mlp2 (macro_F1_sub=0.9285, minR_B3sub=1.0), sedangkan evaluasi test S6d/S6e dijalankan pada hier_e2e_safe::ens_resmlp.",
+    "drive_dir": "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls",
+    "prior_scales_drive_path": "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/sub_prior_scales_sublabel_head_v3b_v3clean_r1_12cls.json",
+    "abstention_thresholds_drive_path": "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/sub_abstention_thresholds_sublabel_head_v3b_v3clean_r1_12cls.json",
+    "comparison_csv_drive_path": "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/perbandingan_subhead_sublabel_head_v3b_v3clean_r1_12cls.csv",
     "scopes": {
       "Recylable": {
+        "safe_zone": "Anorganik_Lainnya",
         "classes": [
+          "Anorganik_Lainnya",
+          "Kaca_Logam",
           "Kertas_Karton",
           "Plastik_Kemasan",
           "Tekstil"
         ],
-        "prior_scales": {
-          "Kertas_Karton": 1.1,
-          "Plastik_Kemasan": 1.0,
-          "Tekstil": 1.0
-        },
         "drive_checkpoints": [
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Recylable__mlp2_s42.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Recylable__mlp2_s43.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Recylable__mlp2_s44.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Recylable__mlp2_s45.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Recylable__mlp2_s46.pt"
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s42.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s43.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s44.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s45.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s46.pt"
         ]
       },
       "Organik": {
+        "safe_zone": "Residu_Organik",
         "classes": [
-          "Limbah_Biologis",
+          "Residu_Organik",
           "Sisa_Makanan"
         ],
-        "prior_scales": {
-          "Limbah_Biologis": 1.0,
-          "Sisa_Makanan": 1.0
-        },
         "drive_checkpoints": [
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Organik__mlp2_s42.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Organik__mlp2_s43.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Organik__mlp2_s44.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Organik__mlp2_s45.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__Organik__mlp2_s46.pt"
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s42.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s43.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s44.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s45.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s46.pt"
         ]
       },
       "B3": {
+        "safe_zone": "B3_Lainnya",
         "classes": [
-          "Aerosol_Elektronik",
+          "Aerosol",
           "Baterai",
+          "Elektronik",
           "Medis_Farmasi"
         ],
-        "prior_scales": {
-          "Aerosol_Elektronik": 0.55,
-          "Baterai": 1.15,
-          "Medis_Farmasi": 1.0
-        },
+        "kelas_kecil_rule_only": [
+          "B3_Lainnya"
+        ],
         "drive_checkpoints": [
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__B3__mlp2_s42.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__B3__mlp2_s43.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__B3__mlp2_s44.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__B3__mlp2_s45.pt",
-          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v2_v3clean_r2_macrof1/best_head_sublabel_head_v2_v3clean_r2_macrof1__B3__mlp2_s46.pt"
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s42.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s43.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s44.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s45.pt",
+          "/content/drive/MyDrive/Senpro/head_runs/sublabel_head_v3b_v3clean_r1_12cls/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s46.pt"
         ]
       }
     }
   },
   "siglip_api_current_subheads": {
-    "note": "Saat ini siglip_api/app.py masih memakai single-head lama di siglip_api/artifacts/. Untuk memakai hier_e2e_tuned::ens_mlp2 di lokal, salin 15 file .pt + sub_prior_scales JSON dari drive_dir ke lokal dan aktifkan EnsembleHead + prior_scales di siglip_api/app.py.",
-    "Recylable": "siglip_api/artifacts/subRecyclable.pt",
-    "Organik": "siglip_api/artifacts/subOrganik.pt",
-    "B3": "siglip_api/artifacts/subB3.pt"
+    "status": "active_v3b",
+    "note": "siglip_api/app.py sudah aktif memakai 15 checkpoint ens_resmlp v3b + sub_prior_scales + sub_abstention_thresholds di siglip_api/artifacts/. File lama (subRecyclable.pt, subOrganik.pt, subB3.pt, mainHead.pt) sudah dihapus.",
+    "prior_scales_local_path": "siglip_api/artifacts/sub_prior_scales_sublabel_head_v3b_v3clean_r1_12cls.json",
+    "abstention_thresholds_local_path": "siglip_api/artifacts/sub_abstention_thresholds_sublabel_head_v3b_v3clean_r1_12cls.json",
+    "Recylable": [
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s42.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s43.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s44.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s45.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Recylable__resmlp_s46.pt"
+    ],
+    "Organik": [
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s42.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s43.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s44.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s45.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__Organik__resmlp_s46.pt"
+    ],
+    "B3": [
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s42.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s43.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s44.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s45.pt",
+      "siglip_api/artifacts/best_head_sublabel_head_v3b_v3clean_r1_12cls__B3__resmlp_s46.pt"
+    ]
   }
 }

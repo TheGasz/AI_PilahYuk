@@ -1,0 +1,121 @@
+{
+  "linear": {
+    "Recylable": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Anorganik_Lainnya"
+    },
+    "Organik": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Residu_Organik"
+    },
+    "B3": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "B3_Lainnya"
+    }
+  },
+  "mlp": {
+    "Recylable": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Anorganik_Lainnya"
+    },
+    "Organik": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Residu_Organik"
+    },
+    "B3": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "B3_Lainnya"
+    }
+  },
+  "mlp_norm": {
+    "Recylable": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Anorganik_Lainnya"
+    },
+    "Organik": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Residu_Organik"
+    },
+    "B3": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "B3_Lainnya"
+    }
+  },
+  "mlp2": {
+    "Recylable": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Anorganik_Lainnya"
+    },
+    "Organik": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Residu_Organik"
+    },
+    "B3": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "B3_Lainnya"
+    }
+  },
+  "resmlp": {
+    "Recylable": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Anorganik_Lainnya"
+    },
+    "Organik": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Residu_Organik"
+    },
+    "B3": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "B3_Lainnya"
+    }
+  },
+  "ens_mlp2": {
+    "Recylable": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Anorganik_Lainnya"
+    },
+    "Organik": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Residu_Organik"
+    },
+    "B3": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "B3_Lainnya"
+    }
+  },
+  "ens_resmlp": {
+    "Recylable": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Anorganik_Lainnya"
+    },
+    "Organik": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "Residu_Organik"
+    },
+    "B3": {
+      "tau_conf": 0.0,
+      "tau_margin": 0.0,
+      "safe_zone": "B3_Lainnya"
+    }
+  }
+}

@@ -1,9 +1,10 @@
 import io
 import os
+import json
 import glob
 import time
 from contextlib import asynccontextmanager
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 import numpy as np
 import torch
@@ -32,6 +33,33 @@ def make_act(name: str) -> nn.Module:
     return nn.SiLU() if name == "silu" else nn.GELU()
 
 
+class ResBlock(nn.Module):
+    """Pre-norm residual: x + Linear(Dropout(act(Linear(RMSNorm(x)))))"""
+    def __init__(self, width: int, dropout: float, act: str):
+        super().__init__()
+        self.norm = RMSNorm(width)
+        self.fc1 = nn.Linear(width, 2 * width)
+        self.act = make_act(act)
+        self.drop = nn.Dropout(dropout)
+        self.fc2 = nn.Linear(2 * width, width)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x + self.fc2(self.drop(self.act(self.fc1(self.norm(x)))))
+
+
+class ResMLPHead(nn.Module):
+    def __init__(self, in_dim: int, num_classes: int, dropout: float = 0.3,
+                 act: str = "gelu", width: int = 256, n_blocks: int = 2):
+        super().__init__()
+        self.proj = nn.Linear(in_dim, width)
+        self.blocks = nn.Sequential(*[ResBlock(width, dropout, act) for _ in range(n_blocks)])
+        self.norm = RMSNorm(width)
+        self.out = nn.Linear(width, num_classes)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.out(self.norm(self.blocks(self.proj(x))))
+
+
 def build_head(head_type: str, in_dim: int, num_classes: int, dropout: float = 0.3, act: str = "gelu") -> nn.Module:
     if head_type == "linear":
         return nn.Linear(in_dim, num_classes)
@@ -47,6 +75,8 @@ def build_head(head_type: str, in_dim: int, num_classes: int, dropout: float = 0
             nn.Linear(512, 128), RMSNorm(128), make_act(act), nn.Dropout(dropout),
             nn.Linear(128, num_classes),
         )
+    elif head_type == "resmlp":
+        return ResMLPHead(in_dim, num_classes, dropout, act)
     raise ValueError(f"Unsupported head_type: {head_type}")
 
 
@@ -78,32 +108,61 @@ def _apply_norm(emb: torch.Tensor, norm: Dict[str, Any]) -> torch.Tensor:
     return x
 
 
-def _format_probs(probs: np.ndarray, idx_to_label: Dict[int, str]) -> Dict[str, Any]:
-    top_idx = int(np.argmax(probs))
+def _format_probs(
+    probs: np.ndarray,
+    idx_to_label: Dict[int, str],
+    prior_scales: Optional[Dict[str, float]] = None,
+    abstention: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    p = np.asarray(probs, dtype=np.float64).copy()
+    if prior_scales:
+        sc = np.array([float(prior_scales.get(idx_to_label[i], 1.0)) for i in range(len(p))], dtype=np.float64)
+        p = p * sc
+        denom = p.sum()
+        if denom > 0:
+            p = p / denom
+
+    order = np.argsort(-p)
+    top_idx = int(order[0])
+    top1 = float(p[top_idx])
+    top2 = float(p[order[1]]) if len(order) > 1 else 0.0
+    label = idx_to_label[top_idx]
+
+    if abstention and abstention.get("safe_zone"):
+        tc = float(abstention.get("tau_conf", 0.0))
+        tm = float(abstention.get("tau_margin", 0.0))
+        if top1 < tc or (top1 - top2) < tm:
+            label = str(abstention["safe_zone"])
+
     return {
-        "label": idx_to_label[top_idx],
-        "confidence": round(float(probs[top_idx]), 4),
-        "probabilities": {idx_to_label[i]: round(float(probs[i]), 4) for i in range(len(probs))},
+        "label": label,
+        "confidence": round(top1, 4),
+        "probabilities": {idx_to_label[i]: round(float(p[i]), 4) for i in range(len(p))},
     }
 
 
 class LoadedHead:
-    """Head tunggal (dipakai untuk Sub-Head per Kategori)."""
-    def __init__(self, ckpt_path: str, device: torch.device):
+    """Head tunggal (fallback single-head)."""
+    def __init__(self, ckpt_path: str, device: torch.device,
+                 prior_scales: Optional[Dict[str, float]] = None,
+                 abstention: Optional[Dict[str, Any]] = None):
         self.model, self.norm, self.idx_to_label = _load_ckpt(ckpt_path, device)
+        self.prior_scales = prior_scales
+        self.abstention = abstention
 
     @torch.inference_mode()
     def predict(self, emb: torch.Tensor) -> Dict[str, Any]:
         logits = self.model(_apply_norm(emb, self.norm))
         probs = torch.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
-        return _format_probs(probs, self.idx_to_label)
+        return _format_probs(probs, self.idx_to_label, self.prior_scales, self.abstention)
 
 
 class EnsembleHead:
-    """Ensemble rata-rata probabilitas beberapa head seed (ens_seed_mlp2).
-    Prediksi = mean(softmax(logits_i)) lalu argmax. Tiap head memakai input_norm
-    checkpoint-nya sendiri. Semua head WAJIB punya idx_to_label identik."""
-    def __init__(self, ckpt_paths: List[str], device: torch.device):
+    """Ensemble rata-rata probabilitas beberapa head seed (ens_seed_mlp2 / ens_resmlp).
+    Prediksi = mean(softmax(logits_i)) -> optional prior_scales & abstention."""
+    def __init__(self, ckpt_paths: List[str], device: torch.device,
+                 prior_scales: Optional[Dict[str, float]] = None,
+                 abstention: Optional[Dict[str, Any]] = None):
         if not ckpt_paths:
             raise RuntimeError("EnsembleHead: daftar checkpoint kosong.")
         self.members = []
@@ -119,6 +178,8 @@ class EnsembleHead:
             self.members.append((model, norm))
         self.idx_to_label = ref_map
         self.n = len(self.members)
+        self.prior_scales = prior_scales
+        self.abstention = abstention
 
     @torch.inference_mode()
     def predict(self, emb: torch.Tensor) -> Dict[str, Any]:
@@ -128,7 +189,7 @@ class EnsembleHead:
             p = torch.softmax(logits, dim=-1)
             acc = p if acc is None else acc + p
         probs = (acc / self.n).squeeze(0).cpu().numpy()
-        return _format_probs(probs, self.idx_to_label)
+        return _format_probs(probs, self.idx_to_label, self.prior_scales, self.abstention)
 
 
 # ============================================================
@@ -162,6 +223,37 @@ def _resolve_ensemble_paths() -> List[str]:
     return paths
 
 
+def _load_optional_json(pattern: str) -> Dict[str, Any]:
+    paths = sorted(glob.glob(os.path.join(ARTIFACTS_DIR, pattern)))
+    if not paths:
+        return {}
+    with open(paths[-1], encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _resolve_subhead(kat: str, device: torch.device,
+                     prior_scales_all: Dict[str, Any],
+                     abstention_all: Dict[str, Any]):
+    """Muat sub-head v3b ensemble (resmlp/mlp2) jika tersedia di ARTIFACTS_DIR,
+    atau fallback ke single-head lama (subRecyclable.pt / subOrganik.pt / subB3.pt)."""
+    for ht in ("resmlp", "mlp2"):
+        ens_paths = sorted(glob.glob(os.path.join(ARTIFACTS_DIR, f"best_head_*__{kat}__{ht}_s*.pt")))
+        if ens_paths:
+            scales = prior_scales_all.get(f"ens_{ht}", {}).get(kat)
+            abs_cfg = abstention_all.get(f"ens_{ht}", {}).get(kat)
+            print(f"[STARTUP] Sub-Head {kat}: ens_{ht} ({len(ens_paths)} seed)"
+                  + (" + prior_scales" if scales else "")
+                  + (" + abstention" if abs_cfg else ""))
+            return EnsembleHead(ens_paths, device, prior_scales=scales, abstention=abs_cfg)
+
+    fname = SUB_HEAD_FILES[kat]
+    fpath = os.path.join(ARTIFACTS_DIR, fname)
+    if not os.path.exists(fpath):
+        raise RuntimeError(f"Sub-head {kat} tidak ditemukan di {ARTIFACTS_DIR} (baik ensemble maupun {fname}).")
+    print(f"[STARTUP] Sub-Head {kat}: fallback single-head {fname}")
+    return LoadedHead(fpath, device)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -188,13 +280,13 @@ async def lifespan(app: FastAPI):
         print(f"           - {os.path.basename(p)}")
     main_head = EnsembleHead(ens_paths, device)
 
-    # Sub-Heads per Kategori
-    sub_heads = {}
-    for kat, fname in SUB_HEAD_FILES.items():
-        fpath = os.path.join(ARTIFACTS_DIR, fname)
-        if not os.path.exists(fpath):
-            raise RuntimeError(f"Sub-head {kat} tidak ditemukan: {fpath}")
-        sub_heads[kat] = LoadedHead(fpath, device)
+    # Sub-Heads per Kategori (otomatis pilih ensemble v3b jika ada, fallback ke single-head)
+    prior_scales_all = _load_optional_json("sub_prior_scales_*.json")
+    abstention_all = _load_optional_json("sub_abstention_thresholds_*.json")
+    sub_heads = {
+        kat: _resolve_subhead(kat, device, prior_scales_all, abstention_all)
+        for kat in SUB_HEAD_FILES
+    }
 
     # Sanity: label Main Head harus sama dengan kunci routing Sub-Head
     main_labels = set(main_head.idx_to_label.values())
