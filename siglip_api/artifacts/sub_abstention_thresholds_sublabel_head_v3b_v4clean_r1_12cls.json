@@ -7,7 +7,7 @@
     },
     "Organik": {
       "tau_conf": 0.0,
-      "tau_margin": 0.0,
+      "tau_margin": 0.05,
       "safe_zone": "Residu_Organik"
     },
     "B3": {

@@ -1,0 +1,226 @@
+{
+  "linear": {
+    "Recylable": {
+      "Anorganik_Lainnya": 1.25,
+      "Kaca_Logam": 1.1,
+      "Kertas_Karton": 1.0,
+      "Plastik_Kemasan": 1.05,
+      "Tekstil": 1.0
+    },
+    "Organik": {
+      "Residu_Organik": 0.35,
+      "Sisa_Makanan": 0.75
+    },
+    "B3": {
+      "Aerosol": 1.0,
+      "Baterai": 1.0,
+      "Elektronik": 1.0,
+      "Medis_Farmasi": 1.0
+    },
+    "flat": {
+      "Aerosol": 0.85,
+      "Anorganik_Lainnya": 0.85,
+      "Baterai": 0.75,
+      "Elektronik": 1.65,
+      "Kaca_Logam": 0.65,
+      "Kertas_Karton": 0.55,
+      "Medis_Farmasi": 1.0,
+      "Plastik_Kemasan": 0.95,
+      "Residu_Organik": 0.75,
+      "Sisa_Makanan": 1.45,
+      "Tekstil": 1.0
+    }
+  },
+  "mlp": {
+    "Recylable": {
+      "Anorganik_Lainnya": 0.85,
+      "Kaca_Logam": 0.45,
+      "Kertas_Karton": 0.55,
+      "Plastik_Kemasan": 1.0,
+      "Tekstil": 1.0
+    },
+    "Organik": {
+      "Residu_Organik": 0.7,
+      "Sisa_Makanan": 1.05
+    },
+    "B3": {
+      "Aerosol": 1.0,
+      "Baterai": 0.35,
+      "Elektronik": 1.0,
+      "Medis_Farmasi": 1.0
+    },
+    "flat": {
+      "Aerosol": 1.55,
+      "Anorganik_Lainnya": 1.0,
+      "Baterai": 0.75,
+      "Elektronik": 1.8,
+      "Kaca_Logam": 0.65,
+      "Kertas_Karton": 0.3,
+      "Medis_Farmasi": 1.25,
+      "Plastik_Kemasan": 0.65,
+      "Residu_Organik": 0.3,
+      "Sisa_Makanan": 1.05,
+      "Tekstil": 1.0
+    }
+  },
+  "mlp_norm": {
+    "Recylable": {
+      "Anorganik_Lainnya": 1.05,
+      "Kaca_Logam": 0.45,
+      "Kertas_Karton": 0.55,
+      "Plastik_Kemasan": 1.0,
+      "Tekstil": 1.4
+    },
+    "Organik": {
+      "Residu_Organik": 0.8,
+      "Sisa_Makanan": 1.0
+    },
+    "B3": {
+      "Aerosol": 1.0,
+      "Baterai": 1.0,
+      "Elektronik": 1.0,
+      "Medis_Farmasi": 1.0
+    },
+    "flat": {
+      "Aerosol": 1.65,
+      "Anorganik_Lainnya": 1.1,
+      "Baterai": 0.65,
+      "Elektronik": 0.85,
+      "Kaca_Logam": 0.95,
+      "Kertas_Karton": 0.6,
+      "Medis_Farmasi": 1.0,
+      "Plastik_Kemasan": 0.4,
+      "Residu_Organik": 1.0,
+      "Sisa_Makanan": 1.85,
+      "Tekstil": 0.55
+    }
+  },
+  "mlp2": {
+    "Recylable": {
+      "Anorganik_Lainnya": 1.85,
+      "Kaca_Logam": 0.45,
+      "Kertas_Karton": 1.1,
+      "Plastik_Kemasan": 0.55,
+      "Tekstil": 1.0
+    },
+    "Organik": {
+      "Residu_Organik": 1.05,
+      "Sisa_Makanan": 1.0
+    },
+    "B3": {
+      "Aerosol": 1.0,
+      "Baterai": 0.25,
+      "Elektronik": 1.0,
+      "Medis_Farmasi": 1.0
+    },
+    "flat": {
+      "Aerosol": 1.0,
+      "Anorganik_Lainnya": 1.7,
+      "Baterai": 0.25,
+      "Elektronik": 1.9,
+      "Kaca_Logam": 0.45,
+      "Kertas_Karton": 0.9,
+      "Medis_Farmasi": 1.6,
+      "Plastik_Kemasan": 0.25,
+      "Residu_Organik": 0.5,
+      "Sisa_Makanan": 1.35,
+      "Tekstil": 1.1
+    }
+  },
+  "resmlp": {
+    "Recylable": {
+      "Anorganik_Lainnya": 1.65,
+      "Kaca_Logam": 1.0,
+      "Kertas_Karton": 1.05,
+      "Plastik_Kemasan": 1.0,
+      "Tekstil": 1.1
+    },
+    "Organik": {
+      "Residu_Organik": 1.85,
+      "Sisa_Makanan": 1.0
+    },
+    "B3": {
+      "Aerosol": 1.0,
+      "Baterai": 1.0,
+      "Elektronik": 1.0,
+      "Medis_Farmasi": 1.0
+    },
+    "flat": {
+      "Aerosol": 1.7,
+      "Anorganik_Lainnya": 1.0,
+      "Baterai": 1.0,
+      "Elektronik": 1.6,
+      "Kaca_Logam": 0.5,
+      "Kertas_Karton": 0.55,
+      "Medis_Farmasi": 0.9,
+      "Plastik_Kemasan": 0.55,
+      "Residu_Organik": 1.5,
+      "Sisa_Makanan": 1.0,
+      "Tekstil": 1.05
+    }
+  },
+  "ens_mlp2": {
+    "Recylable": {
+      "Anorganik_Lainnya": 1.2,
+      "Kaca_Logam": 0.3,
+      "Kertas_Karton": 0.45,
+      "Plastik_Kemasan": 0.35,
+      "Tekstil": 1.0
+    },
+    "Organik": {
+      "Residu_Organik": 0.9,
+      "Sisa_Makanan": 1.0
+    },
+    "B3": {
+      "Aerosol": 1.0,
+      "Baterai": 0.35,
+      "Elektronik": 1.0,
+      "Medis_Farmasi": 1.0
+    },
+    "flat": {
+      "Aerosol": 0.8,
+      "Anorganik_Lainnya": 0.8,
+      "Baterai": 0.25,
+      "Elektronik": 1.9,
+      "Kaca_Logam": 0.3,
+      "Kertas_Karton": 0.4,
+      "Medis_Farmasi": 1.0,
+      "Plastik_Kemasan": 0.3,
+      "Residu_Organik": 0.3,
+      "Sisa_Makanan": 0.95,
+      "Tekstil": 1.95
+    }
+  },
+  "ens_resmlp": {
+    "Recylable": {
+      "Anorganik_Lainnya": 1.95,
+      "Kaca_Logam": 0.8,
+      "Kertas_Karton": 1.3,
+      "Plastik_Kemasan": 0.85,
+      "Tekstil": 1.0
+    },
+    "Organik": {
+      "Residu_Organik": 0.65,
+      "Sisa_Makanan": 0.95
+    },
+    "B3": {
+      "Aerosol": 1.0,
+      "Baterai": 1.0,
+      "Elektronik": 1.0,
+      "Medis_Farmasi": 1.0
+    },
+    "flat": {
+      "Aerosol": 1.15,
+      "Anorganik_Lainnya": 1.0,
+      "Baterai": 0.25,
+      "Elektronik": 1.5,
+      "Kaca_Logam": 0.25,
+      "Kertas_Karton": 0.25,
+      "Medis_Farmasi": 1.0,
+      "Plastik_Kemasan": 0.35,
+      "Residu_Organik": 0.7,
+      "Sisa_Makanan": 0.95,
+      "Tekstil": 0.3
+    }
+  }
+}
