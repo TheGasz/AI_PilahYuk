@@ -1,9 +1,12 @@
 Archive/
 Dataset/
+AnotationLabel/
+.kiro/
+
 # transient notebook backup created during Bagian C edits (task 2.x); not committed
 *.ipynb.bak
 
-# Python cache
+# Python & test caches
 __pycache__/
 *.pyc
-AnotationLabel/
+.hypothesis/
